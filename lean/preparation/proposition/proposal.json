@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does every commutative ring $R$ with identity $1\\ne0$",
+      "id": "ring-domain",
+      "lean_fragment": "∀ (R : Type u) [CommRing R] [Nontrivial R],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and $\\operatorname{Max}(R)$ for the set of maximal ideals.",
+      "id": "maximal-ideals",
+      "lean_fragment": "let MaxIdeals := {M : Ideal R // M.IsMaximal}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and infinitely many maximal ideals satisfy",
+      "id": "infinitely-many-maximal-ideals",
+      "lean_fragment": "Infinite MaxIdeals →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The comaximal graph $\\mathcal{G}(R)$ has vertex set $R\\setminus(U(R)\\cup J(R))$.",
+      "id": "vertices",
+      "lean_fragment": "let Vertex := {x : R // ¬ IsUnit x ∧ ∃ M : MaxIdeals, x ∉ M.1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Distinct vertices $x,y$ are adjacent exactly when $Rx+Ry=R$.",
+      "id": "adjacency",
+      "lean_fragment": "x ≠ y ∧ Ideal.span ({x.1, y.1} : Set R) = ⊤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A vertex set $D$ is dominating if every vertex outside $D$ has a neighbor in $D$.",
+      "id": "ordinary-domination",
+      "lean_fragment": "∀ x : Vertex, x ∉ D →\n            ∃ y ∈ D, x ≠ y ∧ Ideal.span ({x.1, y.1} : Set R) = ⊤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\gamma(\\mathcal{G}(R))\\le |\\operatorname{Max}(R)|?$$\n\nHere $\\gamma$ is the ordinary domination number and the inequality compares cardinals.",
+      "id": "cardinal-upper-bound",
+      "lean_fragment": "∃ D : Set Vertex,\n        Cardinal.mk ↥D ≤ Cardinal.mk MaxIdeals",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a52a2385577e718fcef38b018e04deee2aa11e83",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the existence of a dominating set of cardinality at most the number of maximal ideals for each nonzero commutative ring with identity and infinitely many maximal ideals.",
+      "credit": "Elham Mehdi-Nezhad posed this upper-bound question in the last sentence of Problem Seven dot One and established the partial results in Theorem Five dot Eight and Example Five dot Nine.",
+      "motivation": "The paper proves that infinitely many maximal ideals rule out finite dominating sets in the comaximal graph and gives examples with equality and with strict inequality. The question asks whether the number of maximal ideals always bounds the ordinary domination number from above.",
+      "statement": "Does every commutative ring $R$ with identity $1\\ne0$ and infinitely many maximal ideals satisfy \n\n$$\\gamma(\\mathcal{G}(R))\\le |\\operatorname{Max}(R)|?$$\n\nHere $\\gamma$ is the ordinary domination number and the inequality compares cardinals.",
+      "title": "An upper bound on comaximal graph domination for rings with infinitely many maximal ideals"
+    },
+    "zh": {
+      "contribution": "冻结命题将普通支配数的上界写为支配集的存在性。对每个具有无限多个极大理想的非零交换含幺环，要求存在一个基数至多为极大理想集基数的支配集。",
+      "credit": "Elham Mehdi-Nezhad 在第七节第七点一题的最后一句提出上界问题，并在定理五点八与例五点九给出部分结果。",
+      "motivation": "原文证明极大理想有无限多个时，共极大图没有有限支配集，并给出支配数等于及严格小于极大理想集基数的例子。作者进一步问极大理想集的基数能否总作为普通支配数的上界。",
+      "statement": "设 $R$ 是满足 $1\\ne0$ 的交换含幺环，且有无限多个极大理想。是否总有\n\n$$\\gamma(\\mathcal{G}(R))\\le |\\operatorname{Max}(R)|\\,?$$\n\n这里 $\\gamma$ 是普通支配数，不等式比较的是基数。",
+      "title": "具有无限多个极大理想的环的共极大图支配数上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-033152-6CAC-ComaximalDominationBoundedByMaximalIdeals",
+  "review_scope": {
+    "boundary_cases": "Rings with finitely many maximal ideals are excluded by the antecedent. Ordinary domination permits the full vertex set. Equality is permitted by the non-strict cardinal bound.",
+    "correspondence": {
+      "conclusion": "For every ring meeting these hypotheses, there is a dominating vertex set whose cardinality is at most the cardinality of the maximal-ideal set.",
+      "correspondence": "The vertex test expresses omission by some maximal ideal. The adjacency test expresses the sum of principal ideals through the span of the pair. A size-bounded dominating witness is equivalent to the bound on the attained cardinal minimum.",
+      "definitions": "The graph has the nonunits outside the Jacobson radical as vertices. Distinct vertices are adjacent when their generated ideal is the whole ring. Ordinary domination requires a neighbor in the set for each outside vertex.",
+      "hypotheses": "The paper assumes a commutative ring with identity distinct from zero. Problem Seven dot One and Section Five, subsection Three supply the hypothesis of infinitely many maximal ideals.",
+      "reviewer": "site-review-SCNFhdN9CsDysz30xkFztp3yNhmTvFU-Lq9IpfB_6hU",
+      "scope": "The target covers the last sentence of Problem Seven dot One. The first sentence separately asks for a characterization of equality cases.",
+      "source_statement": "The final sentence of Problem Seven dot One asks whether ordinary domination in the induced comaximal graph is always bounded above by the cardinality of the set of maximal ideals in the infinite case."
+    },
+    "dependencies": "The frozen Lean file imports Mathlib. Its correspondence uses the intersection description of the Jacobson radical, the ideal generated by a pair, and the well-ordering of cardinals.",
+    "domains": "The outer domain consists of nontrivial commutative rings with identity, and the inner domains are the maximal-ideal and graph-vertex subtypes of each ring.",
+    "nonvacuity": "The ring of integers meets the antecedent and has vertices. The full vertex set is always a dominating candidate, so the family used to define the minimum cardinal is nonempty.",
+    "preparer": "site-publication-a52a2385577e718fcef38b018e04deee2aa11e83",
+    "reviewer": "site-review-SCNFhdN9CsDysz30xkFztp3yNhmTvFU-Lq9IpfB_6hU",
+    "source_sha256": "e7653c670162d3ba1d2b58e62ab880eaabc07ea7bf6db32aff22e0abbba0cf48",
+    "target_digest": "a6149e897aa1268f6e7062f205cf8b12ad55825fa9cfb43069d93912da5b011d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Elham Mehdi-Nezhad"
+    ],
+    "locator": "Section Seven, Problem Seven dot One, the final sentence asking for the upper bound.",
+    "path": "README.md",
+    "prior_credit": "Mehdi-Nezhad posed the question, ruled out finite dominating sets in Theorem Five dot Eight, and gave examples of equality and strict inequality in Example Five dot Nine.",
+    "revision": "a52a2385577e718fcef38b018e04deee2aa11e83",
+    "sha256": "e7653c670162d3ba1d2b58e62ab880eaabc07ea7bf6db32aff22e0abbba0cf48"
+  },
+  "source_digest": "e7653c670162d3ba1d2b58e62ab880eaabc07ea7bf6db32aff22e0abbba0cf48",
+  "sources": {
+    "README.md": {
+      "sha256": "e7653c670162d3ba1d2b58e62ab880eaabc07ea7bf6db32aff22e0abbba0cf48"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nuniverse u\n\n/-- The upper-bound question for rings with infinitely many maximal ideals.\nThe existence of a dominating set within the bound is equivalent to the\nsame bound on the least cardinality of a dominating set. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (R : Type u) [CommRing R] [Nontrivial R],\n    let MaxIdeals := {M : Ideal R // M.IsMaximal}\n    let Vertex := {x : R // ¬ IsUnit x ∧ ∃ M : MaxIdeals, x ∉ M.1}\n    Infinite MaxIdeals →\n      ∃ D : Set Vertex,\n        Cardinal.mk ↥D ≤ Cardinal.mk MaxIdeals ∧\n          ∀ x : Vertex, x ∉ D →\n            ∃ y ∈ D, x ≠ y ∧ Ideal.span ({x.1, y.1} : Set R) = ⊤\n",
+    "state": "preparing",
+    "target_digest": "a6149e897aa1268f6e7062f205cf8b12ad55825fa9cfb43069d93912da5b011d"
+  },
+  "target_id": "proposition"
+}
